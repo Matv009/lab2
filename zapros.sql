@@ -1,5 +1,3 @@
--- Подготовка данных: в исходной базе у всех лабораторий заведующий заполнен,
--- а столбца «этаж» нет, поэтому добавляем столбец etazh и 3 лаборатории с пустым zav_lab.
 ALTER TABLE lab ADD COLUMN IF NOT EXISTS etazh integer;
 
 UPDATE lab SET etazh = CASE
