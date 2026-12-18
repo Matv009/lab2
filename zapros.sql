@@ -17,12 +17,12 @@ FROM (VALUES
 WHERE NOT EXISTS (SELECT 1 FROM lab l WHERE l.nazv = v.nazv);
 
 -- 1. Выбрать номера компьютерных лабораторий с вакантной должностью заведующего лабораторией.
-SELECT nom_lab, nazv, zav_lab
+SELECT nom_lab
 FROM lab
 WHERE zav_lab IS NULL OR TRIM(zav_lab) = '' OR zav_lab ILIKE '%вакан%';
 
 -- 2. Выбрать номера всех лабораторий, входящих в состав выпускающих кафедр.
-SELECT l.nom_lab, l.nazv, k.nazv_kaf
+SELECT l.nom_lab
 FROM lab l
 JOIN kafedri k ON l.nom_kaf = k.nom_kaf
 WHERE k.vip_kaf = TRUE;
